@@ -1,0 +1,26 @@
+<mat-toolbar color="accent">
+  <span routerLink="/">ExpenseTracker</span>
+  
+  <span class="spacer"></span>
+
+  @if (authService.currentUser(); as user) {
+    <button mat-button routerLink="/dashboard">Dashboard</button>
+    <button mat-button routerLink="/transactions">Transactions</button>
+
+    <button mat-button routerLink="/profile">
+      <mat-icon>account_circle</mat-icon>
+      Profile
+    </button>
+    
+    <div class="user-info" style="margin-left: 15px;">
+      <span>{{ user.displayName }}</span>
+      <button mat-icon-button (click)="authService.logout()">
+        <mat-icon>logout</mat-icon>
+      </button>
+    </div>
+  } @else {
+    <button mat-flat-button color="accent" (click)="authService.loginWithGoogle()">
+      Login with Google
+    </button>
+  }
+</mat-toolbar>

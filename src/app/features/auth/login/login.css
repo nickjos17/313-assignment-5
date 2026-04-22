@@ -1,0 +1,25 @@
+.login-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 80vh; /* Centers vertically within the viewport */
+}
+
+.login-card {
+  max-width: 400px;
+  padding: 20px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+mat-card-actions {
+  padding: 16px;
+}
+
+.login-card{
+    background-color: #e3d5ca;
+}
+
+.login-container{
+    background-color: #edede9;
+}
+

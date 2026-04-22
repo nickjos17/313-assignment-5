@@ -1,0 +1,11 @@
+.form-container {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 10px;
+  min-width: 300px;
+}
+
+.mat-dialog-content{
+    background-color: #f5ebe0;
+}

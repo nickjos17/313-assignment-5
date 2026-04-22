@@ -1,0 +1,30 @@
+.list-container {
+  padding: 20px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+table {
+  width: 100%;
+}
+
+.full-width {
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+.income-text { color: #4CAF50; font-weight: bold; }
+.expense-text { color: #f44336; font-weight: bold; }
+
+.no-data {
+  text-align: center;
+  padding: 40px;
+  color: gray;
+}
+
+.add-btn {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  z-index: 1000;
+}

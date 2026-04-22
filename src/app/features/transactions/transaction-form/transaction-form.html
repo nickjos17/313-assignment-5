@@ -1,0 +1,60 @@
+<h2 mat-dialog-title>{{ data?.id ? 'Edit Transaction' : 'Add Transaction' }}</h2>
+
+<mat-dialog-content>
+  <form [formGroup]="transactionForm" class="form-container">
+    
+    <mat-form-field appearance="outline">
+      <mat-label>Type</mat-label>
+      <mat-select formControlName="type">
+        <mat-option value="expense">Expense</mat-option>
+        <mat-option value="income">Income</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Amount</mat-label>
+      <input matInput type="number" formControlName="amount" placeholder="0.00">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+  <mat-label>Category</mat-label>
+  <mat-select formControlName="category">
+    <mat-select-trigger>
+        {{ transactionForm.get('category')?.value }}
+    </mat-select-trigger>
+    @for (cat of expenseService.allCategories(); track cat.name) {
+      <mat-option [value]="cat.name">
+        <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+          <span>{{ cat.name }}</span>
+          
+          @if (cat.id && !cat.isDefault) {
+            <button mat-icon-button color="warn" 
+                (click)="$event.stopPropagation(); onDeleteCategory(cat.id)"
+                title="Delete Category">
+              <mat-icon style="font-size: 18px;">delete_outline</mat-icon>
+            </button>
+          }
+        </div>
+      </mat-option>
+    }
+  </mat-select>
+</mat-form-field>
+    <mat-form-field appearance="outline">
+      <mat-label>Date</mat-label>
+      <input matInput [matDatepicker]="picker" formControlName="date">
+      <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+      <mat-datepicker #picker></mat-datepicker>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Notes</mat-label>
+      <textarea matInput formControlName="notes"></textarea>
+    </mat-form-field>
+
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button (click)="transactionForm.reset()">Clear</button>
+  <button mat-raised-button color="primary" (click)="onSubmit()" [disabled]="!transactionForm.valid">Save</button>
+</mat-dialog-actions>
